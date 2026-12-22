@@ -6,7 +6,7 @@ const linkText = "WMBC"
 const aboutText = `Hello! My name Bao-Huan Tran. I am a Vietnamese American born and raised in Silver Spring, Maryland. I am majoring in Computer Science at the University of Maryland Baltimore County. I have a passion for programming and game development. Outside of academics I work at my schools radio station <a href='${wmbcURL}' target='_blank'>${linkText}</a> as the events manager. I enjoy playing video games, watching anime, listening to music, and going to concerts. I listen to a variety of music genres but some of my favorites are Shoegaze, Math Rock, Punk, Jazz and Jazz Fusion. I also enjoy going to the gym and playing and watching sports.`;
 document.getElementById("aboutText").innerHTML = aboutText;
 
-//lastfm: current listening image refresh 
+// lastfm: current listening image refresh 
 setInterval(() => {
   document.querySelector('.lastfm img').src = 
     'https://lastfm-recently-played.vercel.app/api?user=ba0o0o&count=1&width=500&height=1000' + Date.now();
@@ -49,7 +49,52 @@ function nextPokemon() {
 
 loadComments();
 
-//Menu Icon
+async function loadProject(){
+  const container = document.querySelector(".project-grid");
+  const response = await fetch("projects.json");
+  if (!response.ok) {
+    container.textContent = "Couldn't load projects.";
+    return;
+  }
+  
+  const projects = await response.json();
+
+  container.innerHTML = projects.map(p => `
+    <div class="project-card">
+      <img class=${p.image.class}src=${p.image.src}>
+        <h3>${p.name}</h3>
+        <ul>
+          ${p.skills.map(skill => `<li>${skill}</li>`).join("")}
+        </ul>
+        <p>
+          ${p.description}
+        </p>
+       <div class="btn-group">
+          ${p.buttons.map(b => buttonHTML(b)).join("")}
+        </div>
+    </div>
+  `).join("");
+}
+
+loadProject();
+
+function buttonTypeHTML(b){
+  if (!b.type){
+    return "";
+  } 
+  else if (b.type === 'icon'){
+    return `<a href=${b.href} target="_blank">
+              <i class=${b.icon}></i>
+          </a>`;
+  }
+  else{
+    return `<a href=${b.href} target="_blank">
+              ${b.text}
+          </a>`;
+  }
+}
+
+// Menu Icon
 const menuIcon = document.querySelector('#menu-icon');
 const navLinks = document.querySelector('.nav-links');
 
@@ -57,9 +102,12 @@ menuIcon.onclick = () =>{
   navLinks.classList.toggle('active');
 }
 
-// EVENT LISTENERS
+//
 
-//Contact
+/*
+  EVENT LISTENERS
+*/
+// Contact
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   
@@ -108,7 +156,7 @@ document.getElementById('comments-form').addEventListener('submit', async(e) => 
 
 });
 
-//Comment GET
+// Comment GET
 let currentPage = 1;
 
 async function loadComments(page = 1){

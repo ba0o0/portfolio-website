@@ -1,0 +1,46 @@
+[
+    {
+        "name": "Vending Machine Inventory Tracker",
+        "description": "A web-based dashboard for UMBC Campus Card to monitor vending machine inventory, notify users of item stock, display graphs, logs, and analytics for item purchase history.",
+        "skills": ["HTML", "CSS","JavaScript", "Firebase"],
+        "buttons":[
+            {   
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/Vending-Machine-Inventory-Tracker"
+            },
+            {
+                "type": "text",
+                "text": "Presentation Slides",
+                "href": "assets/VendingMachineSlides.pdf"
+            },
+
+             {
+                "type": "text",
+                "text": "Video Demo",
+                "href": "assets/VendingMachineDemoVideo.mp4"
+            }
+        ],
+        "image":{
+            "src": "images/vendingmachine.jpg",
+            "class": "vending-machine-img"
+        }
+    },
+
+        {
+        "name": "Personal Portfolio Website",
+        "description": "My personalized portfolio website ! (This website)",
+        "skills": ["HTML", "CSS", "Node.js", "MongoDB"],
+        "buttons":[
+            {
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/portfolio-website"
+            }
+        ],
+        "image":{
+            "src": "images/portfolio.png",
+            "class": "portfolio-img"
+        } 
+    }
+]

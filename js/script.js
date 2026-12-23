@@ -51,7 +51,7 @@ loadComments();
 
 async function loadProject(){
   const container = document.querySelector(".project-grid");
-  const response = await fetch("projects.json");
+  const response = await fetch("js/json-assets/projects.json");
   if (!response.ok) {
     container.textContent = "Couldn't load projects.";
     return;
@@ -61,16 +61,16 @@ async function loadProject(){
 
   container.innerHTML = projects.map(p => `
     <div class="project-card">
-      <img class=${p.image.class}src=${p.image.src}>
-        <h3>${p.name}</h3>
-        <ul>
-          ${p.skills.map(skill => `<li>${skill}</li>`).join("")}
-        </ul>
-        <p>
-          ${p.description}
-        </p>
+      <img class=${p.image.class} src=${p.image.src}>
+      <div class="prose">
+          <h3>${p.name}</h3>
+          <ul>
+            ${p.skills.map(skill => `<li>${skill}</li>`).join("")}
+          </ul>
+          <p>${p.description}</p>
+        </div>
        <div class="btn-group">
-          ${p.buttons.map(b => buttonHTML(b)).join("")}
+          ${p.buttons.map(b => buttonTypeHTML(b)).join("")}
         </div>
     </div>
   `).join("");
@@ -84,13 +84,16 @@ function buttonTypeHTML(b){
   } 
   else if (b.type === 'icon'){
     return `<a href=${b.href} target="_blank">
-              <i class=${b.icon}></i>
-          </a>`;
-  }
+                <i class="${b.icon}"></i>
+              </a>`;
+            }
   else{
-    return `<a href=${b.href} target="_blank">
-              ${b.text}
-          </a>`;
+    return `<div class="btn">
+              <a href=${b.href} target="_blank">
+                ${b.text}
+              </a>
+            </div>`;
+            
   }
 }
 

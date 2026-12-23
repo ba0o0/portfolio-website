@@ -61,7 +61,7 @@ async function loadProject(){
 
   container.innerHTML = projects.map(p => `
     <div class="project-card">
-      <img class=${p.image.class} src=${p.image.src}>
+      <img class= "${p.image.class}" src=${p.image.src}>
       <div class="prose">
           <h3>${p.name}</h3>
           <ul>

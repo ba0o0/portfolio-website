@@ -23,7 +23,7 @@
         ],
         "image":{
             "src": "images/vendingmachine.jpg",
-            "class": "vending-machine-img"
+            "class": "default-project-img"
         }
     },
 
@@ -42,5 +42,54 @@
             "src": "images/portfolio.png",
             "class": "portfolio-img"
         } 
+    },
+    {
+        "name": "Blue-noise distributed Unreal Plugin",
+        "description": "Created a Blue Noise distributed plugin in Unreal Engine 5 using Mitchels Best Canidate algorthim inorder to naturally distribute clusters of meshes.",
+        "skills": ["Unreal Engine 5", "C++"],
+        "buttons":[
+            {   
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/g4g2026/blob/release/proj4/Plugins/Proj4BlueprintPlugin/Source/Proj4BlueprintPlugin/Private/Proj4BlueprintPluginBPLibrary.cpp"
+            }
+        ],
+        "image":{
+            "src": "images/BlueNoiseTrees.png",
+            "class": "default-project-img"
+        }
+    },
+    {
+        "name": "Proximity-Based AI Simulation in Unreal Engine",
+        "description": "Programmed autonomous mesh agents to react to nearby actors using physics, separation, cohesion, and alignment behaviors, with the player able to interact with them in real time.",
+        "skills": ["Unreal Engine 5", "C++"],
+        "buttons":[
+            {
+                "type": "text",
+                "text": "Video Demo",
+                "href": "assets/UnrealAiVideo.mp4"
+            }
+        ],
+        "image":{
+            "src": "images/unrealAi.png",
+            "class": "default-project-img"
+        }
+    },
+    {
+        "name": "Flight Airline Navigator",
+        "description": "A text-based application that allows users to manage airport routes and navigation.",
+        "skills": ["C++"],
+        "buttons":[
+            {
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/flight-airline-navigator"
+            }
+        ],
+        "image":{
+            "src": "images/flight-nav.png",
+            "class": "flight-nav-img"
+        }
     }
+    
 ]

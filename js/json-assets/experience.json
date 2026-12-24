@@ -59,6 +59,12 @@
     },
     {
         "type": "Tool",
+        "name": "Godot",
+        "image":"images/godot.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
         "name": "Git",
         "image":"images/git.svg",
         "class": "null"
@@ -167,41 +173,40 @@
     }
 ],
 
- "experiences":
- [
+ "info":[
     {
         "image":"images/NG.jpg",
         "role":"Software Engineer Intern",
         "company":"Northrop Grumman",
         "date":"June 2026 - August 2026",
         "description":[
-            "• Optimized a customer-facing application responsible for processing and refreshing data",
-            "• Reduced application runtime by 82%, from 2 hours 16 minutes to 24 minutes, achieving a 5.5× speedup",
-            "• Implemented a thread-safe variadic logging system to improve application monitoring and debugging"
+            "Optimized a customer-facing application responsible for processing and refreshing data",
+            "Reduced application runtime by 82%, from 2 hours 16 minutes to 24 minutes, achieving a 5.5× speedup",
+            "Implemented a thread-safe variadic logging system to improve application monitoring and debugging"
         ]
         
     },
     {
         "image":"images/NG.jpg",
         "role":"Software Engineer Intern",
-        "company":"@ Northrop Grumman",
+        "company":"Northrop Grumman",
         "date":"June 2025 - August 2025",
         "description":[
-            "• Was a Scrum Master of a group of interns developing an application",
-            "• Learned and implemented tools (Atlassian Tools, CI/CD, Docker, Grafana, ..etc)",
-            "• Gave a Capstone presentation to managers and engineers"
+            "Was a Scrum Master of a group of interns developing an application",
+            "Learned and implemented tools (Atlassian Tools, CI/CD, Docker, Grafana, ..etc)",
+            "Gave a Capstone presentation to managers and engineers"
         ]
         
     },
     {
         "image":"images/WMBC.jpg",
         "role":"Event's Manager",
-        "company":"@ WMBC Freeform Student Radio",
+        "company":"WMBC Freeform Student Radio",
         "date":"December 2025 - May 2027",
         "description":[
-            "• Managed a group of staff to plan a variety of events",
-            "• Booked Artist and Venues for live concerts",
-            "• Managed the billing and payment of various events"
+            "Managed a group of staff to plan a variety of events",
+            "Booked Artist and Venues for live concerts",
+            "Managed the billing and payment of various events"
         ]
         
     }

@@ -126,7 +126,22 @@ async function loadExperience(){
     </li>
     `
   ).join("");
+
+  const infoContainer = document.querySelector(".experience-info .grid");
+  infoContainer.innerHTML = experience.info.map(i=> `
+    <div class="grid-card">
+      <div class="prose">
+          <img src="${i.image}">
+          <span>${i.role}</span>
+          <h3>@ ${i.company}</h3>
+          <h4>${i.date}</h4>
+          ${i.description.map(d=>
+            `<p>• ${d}</p>`
+          ).join("")}
+      </div>
+    </div>`).join("");
 }
+
 // Menu Icon
 const menuIcon = document.querySelector('#menu-icon');
 const navLinks = document.querySelector('.nav-links');
@@ -135,11 +150,8 @@ menuIcon.onclick = () =>{
   navLinks.classList.toggle('active');
 }
 
-//
+/*EVENT LISTENERS*/
 
-/*
-  EVENT LISTENERS
-*/
 // Contact
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
   e.preventDefault();

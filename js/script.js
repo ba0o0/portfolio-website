@@ -48,6 +48,8 @@ function nextPokemon() {
 }
 
 loadComments();
+loadProject();
+loadExperience();
 
 async function loadProject(){
   const container = document.querySelector(".project-grid");
@@ -75,9 +77,6 @@ async function loadProject(){
     </div>
   `).join("");
 }
-
-loadProject();
-
 function buttonTypeHTML(b){
   if (!b.type){
     return "";
@@ -97,6 +96,37 @@ function buttonTypeHTML(b){
   }
 }
 
+async function loadExperience(){
+  const container = document.querySelector(".experience-container");
+  const response = await fetch("js/json-assets/experience.json");
+
+  if (!response.ok) {
+    container.textContent = "Couldn't load expereince.";
+    return;
+  }
+
+  const experience = await response.json();
+
+  const langContainer = document.querySelector(".programming-langs .menu.menu-horizontal");
+  langContainer.innerHTML = experience.langs.map(l=> `
+    <li> 
+        <a class="tooltip tooltip-top" data-tip="${l.name}">
+            <img class="${l.class}" alt="${l.name}" src="${l.image}">
+        </a>
+    </li>
+    `
+  ).join("");
+
+  const toolContainer = document.querySelector(".tools .menu.menu-horizontal");
+  toolContainer.innerHTML = experience.tools.map(l=> `
+    <li> 
+        <a class="tooltip tooltip-top" data-tip="${l.name}">
+            <img class="${l.class}" alt="${l.name}" src="${l.image}">
+        </a>
+    </li>
+    `
+  ).join("");
+}
 // Menu Icon
 const menuIcon = document.querySelector('#menu-icon');
 const navLinks = document.querySelector('.nav-links');

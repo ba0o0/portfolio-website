@@ -1,45 +1,45 @@
 {
- "skills":[
+ "langs":[
     {
         "type": "Programming Language",
         "name": "Python",
-        "image":"/images/python.png",
+        "image":"images/python.png",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "Java",
-        "image":"/images/java.png",
+        "image":"images/java.png",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "C++",
-        "image":"/images/C++.svg",
+        "image":"images/C++.svg",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "C",
-        "image":"/images/C.svg",
+        "image":"images/C.svg",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "Assembly",
-        "image":"/images/assembly.svg",
+        "image":"images/assembly.png",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "HTML",
-        "image":"/images/html.svg",
+        "image":"images/html.svg",
         "class": "null"
     },
     {
         "type": "Programming Language",
         "name": "CSS",
-        "image":"/images/css.png",
+        "image":"images/css.png",
         "class": "null"
     },
     {
@@ -47,13 +47,10 @@
         "name": "JavaScript",
         "image":"images/js.svg",
         "class": "js-icon"
-    },
-    {
-        "type": "Programming Language",
-        "name": "JavaScript",
-        "image":"images/js.svg",
-        "class": "js-icon"
-    },
+    }
+ ],
+
+"tools":[
     {
         "type": "Tool",
         "name": "Unreal Engine 5",
@@ -68,8 +65,8 @@
     },
     {
         "type": "Tool",
-        "name": "Git",
-        "image":"images/git.svg",
+        "name": "Github",
+        "image":"images/github-exp.svg",
         "class": "null"
     },
     {
@@ -122,8 +119,8 @@
     },
     {
         "type": "Tool",
-        "name": "MongoDB",
-        "image":"images/mongodb.svg",
+        "name": "Jenkins",
+        "image":"images/jenkins.svg",
         "class": "null"
     },
     {
@@ -141,7 +138,7 @@
     {
         "type": "Tool",
         "name": "IDA Pro",
-        "image":"images/ida.svg",
+        "image":"images/ida.png",
         "class": "null"
     },
     {
@@ -168,9 +165,9 @@
         "image":"images/procmon.webp",
         "class": "null"
     }
- ],
+],
 
- "experience":
+ "experiences":
  [
     {
         "image":"images/NG.jpg",

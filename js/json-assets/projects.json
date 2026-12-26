@@ -1,0 +1,95 @@
+[
+    {
+        "name": "Vending Machine Inventory Tracker",
+        "description": "A web-based dashboard for UMBC Campus Card to monitor vending machine inventory, notify users of item stock, display graphs, logs, and analytics for item purchase history.",
+        "skills": ["HTML", "CSS","JavaScript", "Firebase"],
+        "buttons":[
+            {   
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/Vending-Machine-Inventory-Tracker"
+            },
+            {
+                "type": "text",
+                "text": "Presentation Slides",
+                "href": "assets/VendingMachineSlides.pdf"
+            },
+
+             {
+                "type": "text",
+                "text": "Video Demo",
+                "href": "assets/VendingMachineDemoVideo.mp4"
+            }
+        ],
+        "image":{
+            "src": "images/vendingmachine.jpg",
+            "class": "default-project-img"
+        }
+    },
+
+        {
+        "name": "Personal Portfolio Website",
+        "description": "My personalized portfolio website ! (This website)",
+        "skills": ["HTML", "CSS", "Node.js", "MongoDB"],
+        "buttons":[
+            {
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/portfolio-website"
+            }
+        ],
+        "image":{
+            "src": "images/portfolio.png",
+            "class": "portfolio-img"
+        } 
+    },
+    {
+        "name": "Procedural Blue-noise distributed Unreal Plugin",
+        "description": "A Unreal Engine 5 C++ plugin that procedurally places objects in evenly spaced, natural-looking layouts using Mitchell's best-candidate blue-noise algorithm, with seed-based controls.",
+        "skills": ["Unreal Engine 5", "C++"],
+        "buttons":[
+            {   
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/g4g2026/blob/release/proj4/Plugins/Proj4BlueprintPlugin/Source/Proj4BlueprintPlugin/Private/Proj4BlueprintPluginBPLibrary.cpp"
+            }
+        ],
+        "image":{
+            "src": "images/BlueNoiseTrees.png",
+            "class": "default-project-img"
+        }
+    },
+    {
+        "name": "Proximity-Based AI Simulation in Unreal Engine",
+        "description": "Programmed autonomous mesh agents to react to nearby actors using physics, separation, cohesion, and alignment behaviors, with the player able to interact with them in real time.",
+        "skills": ["Unreal Engine 5", "C++"],
+        "buttons":[
+            {
+                "type": "text",
+                "text": "Video Demo",
+                "href": "assets/UnrealAiVideo.mp4"
+            }
+        ],
+        "image":{
+            "src": "images/unrealAi.png",
+            "class": "default-project-img"
+        }
+    },
+    {
+        "name": "Flight Airline Navigator",
+        "description": "A text-based application that allows users to manage airport routes and navigation.",
+        "skills": ["C++"],
+        "buttons":[
+            {
+                "type": "icon",
+                "icon": "fa-brands fa-github fa-2x",
+                "href": "https://github.com/ba0o0/flight-airline-navigator"
+            }
+        ],
+        "image":{
+            "src": "images/flight-nav.png",
+            "class": "flight-nav-img"
+        }
+    }
+    
+]

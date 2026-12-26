@@ -1,0 +1,214 @@
+{
+ "langs":[
+    {
+        "type": "Programming Language",
+        "name": "Python",
+        "image":"images/python.png",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "Java",
+        "image":"images/java.png",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "C++",
+        "image":"images/C++.svg",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "C",
+        "image":"images/C.svg",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "Assembly",
+        "image":"images/assembly.png",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "HTML",
+        "image":"images/html.svg",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "CSS",
+        "image":"images/css.png",
+        "class": "null"
+    },
+    {
+        "type": "Programming Language",
+        "name": "JavaScript",
+        "image":"images/js.svg",
+        "class": "js-icon"
+    }
+ ],
+
+"tools":[
+    {
+        "type": "Tool",
+        "name": "Unreal Engine 5",
+        "image":"images/unreal.webp",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Godot",
+        "image":"images/godot.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Git",
+        "image":"images/git.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Github",
+        "image":"images/github-exp.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Bitbucket",
+        "image":"images/bitbucket.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Visual Studio Code",
+        "image":"images/vscode.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Visual Studio",
+        "image":"images/vs.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Pycharm",
+        "image":"images/pycharm.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Eclipse",
+        "image":"images/eclipse.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Docker",
+        "image":"images/docker.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Grafana",
+        "image":"images/grafana.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Prometheus",
+        "image":"images/prometheus.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Jenkins",
+        "image":"images/jenkins.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "MongoDB",
+        "image":"images/mongodb.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Linux",
+        "image":"images/linux.svg",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "IDA Pro",
+        "image":"images/ida.png",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Ghridra",
+        "image":"images/ghidra.png",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "Wireshark",
+        "image":"images/wireshark.png",
+        "class": "null"
+    },
+    {
+        "type": "Tool",
+        "name": "VirtualBox",
+        "image":"images/virtualbox.png",
+        "class": "null"
+    },
+        {
+        "type": "Tool",
+        "name": "ProcMon",
+        "image":"images/procmon.webp",
+        "class": "null"
+    }
+],
+
+ "info":[
+    {
+        "image":"images/NG.jpg",
+        "role":"Software Engineer Intern",
+        "company":"Northrop Grumman",
+        "date":"June 2026 - August 2026",
+        "description":[
+            "Optimized a customer-facing application responsible for processing and refreshing data",
+            "Reduced application runtime by 82%, from 2 hours 16 minutes to 24 minutes, achieving a 5.5× speedup",
+            "Implemented a thread-safe variadic logging system to improve application monitoring and debugging"
+        ]
+        
+    },
+    {
+        "image":"images/NG.jpg",
+        "role":"Software Engineer Intern",
+        "company":"Northrop Grumman",
+        "date":"June 2025 - August 2025",
+        "description":[
+            "Was a Scrum Master of a group of interns developing an application",
+            "Learned and implemented tools (Atlassian Tools, CI/CD, Docker, Grafana, ..etc)",
+            "Gave a Capstone presentation to managers and engineers"
+        ]
+        
+    },
+    {
+        "image":"images/WMBC.jpg",
+        "role":"Event's Manager",
+        "company":"WMBC Freeform Student Radio",
+        "date":"December 2025 - May 2027",
+        "description":[
+            "Managed a group of staff to plan a variety of events",
+            "Booked Artist and Venues for live concerts",
+            "Managed the billing and payment of various events"
+        ]
+        
+    }
+ ]
+}

@@ -44,8 +44,8 @@
         } 
     },
     {
-        "name": "Blue-noise distributed Unreal Plugin",
-        "description": "Created a Blue Noise distributed plugin in Unreal Engine 5 using Mitchels Best Canidate algorthim inorder to naturally distribute clusters of meshes.",
+        "name": "Procedural Blue-noise distributed Unreal Plugin",
+        "description": "A Unreal Engine 5 C++ plugin that procedurally places objects in evenly spaced, natural-looking layouts using Mitchell's best-candidate blue-noise algorithm, with seed-based controls.",
         "skills": ["Unreal Engine 5", "C++"],
         "buttons":[
             {   

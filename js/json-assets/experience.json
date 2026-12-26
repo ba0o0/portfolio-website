@@ -54,7 +54,7 @@
     {
         "type": "Tool",
         "name": "Unreal Engine 5",
-        "image":"images/unreal.svg",
+        "image":"images/unreal.webp",
         "class": "null"
     },
     {
@@ -161,8 +161,8 @@
     },
     {
         "type": "Tool",
-        "name": "VMware",
-        "image":"images/vmware.svg",
+        "name": "VirtualBox",
+        "image":"images/virtualbox.png",
         "class": "null"
     },
         {

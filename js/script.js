@@ -51,6 +51,7 @@ loadComments();
 loadProject();
 loadExperience();
 
+/*FUNCTIONS*/
 async function loadProject(){
   const container = document.querySelector(".project-grid");
   const response = await fetch("js/json-assets/projects.json");
@@ -205,6 +206,8 @@ document.getElementById('comments-form').addEventListener('submit', async(e) => 
 let currentPage = 1;
 
 async function loadComments(page = 1){
+  const loadingSections = document.querySelector('.comment-section');
+  loadingSections.innerHTML = '<h2> loading comments </h2>'.join();
   try{
     console.log('loading comments...');
     const response = await fetch(`${API_URL}/comment?page=${page}`);

@@ -51,9 +51,13 @@ loadComments();
 loadProject();
 loadExperience();
 getNumberOfListens();
-const intervalId = setInterval(fetchData, 3000);
+getTopArtist();
+const intervalId = setInterval(getNumberOfListens(), 1500);
 
-/*FUNCTIONS*/
+/*
+FUNCTIONS
+*/
+
 async function loadProject(){
   const container = document.querySelector(".project-grid");
   const response = await fetch("js/json-assets/projects.json");
@@ -153,9 +157,11 @@ menuIcon.onclick = () =>{
   navLinks.classList.toggle('active');
 }
 
-/*EVENT LISTENERS*/
+/*
+EVENT LISTENERS
+*/
 
-// Contact
+// Contacts
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   
@@ -177,7 +183,7 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
   }
 });
 
-//COMMENT
+// Comments
 
 //Comment POST 
 document.getElementById('comments-form').addEventListener('submit', async(e) => {
@@ -259,7 +265,16 @@ document.getElementById('next-btn').addEventListener('click', () => loadComments
 
 loadComments();
 
+let listenTick = null;
+function initListenTick() {
+  const tickEl = document.querySelector(".scrobble-stats .tick");
+  if (tickEl && window.Tick && !listenTick) {
+    listenTick = Tick.DOM.create(tickEl);
+  }
+}
+
 /* Listen Brainz */
+
 async function getNumberOfListens(){
   try{
     const response = await fetch('https://api.listenbrainz.org/1/user/ba0w/listen-count');
@@ -268,11 +283,83 @@ async function getNumberOfListens(){
     }
     const data = await response.json();
     const section = document.querySelector(".scrobble-stats .listen-count");
-    if (!section) return;
+
+    if (!section){
+      return;
+    }
+    
     section.textContent = `${data.payload.count}`;
 
   } catch (error) {
     console.error('Fetch error:', error);
   }
 }
-getNumberOfListens();
+
+async function getTopArtist(){
+  try{
+    const response = await fetch('https://api.listenbrainz.org/1/stats/user/ba0w/artists?range=this_week');
+    if (!response.ok){
+      throw new Error(`HTTP error! status:${response.status}`);
+    }
+    // 204 No Content has an empty body
+    const data = response.status === 204 ? null : await response.json();
+
+    const artists = data?.payload?.artists;
+    const topArtist= data?.payload?.artists?.[0];
+    const mbid = topArtist?.artist_mbid;
+
+    const headerSection = document.querySelector(".top-artist");
+    const footerSection = document.querySelector(".artist-footer");
+
+    if (!headerSection || !footerSection){
+      return;
+    }
+
+    const imgUrl = await getArtistImage(mbid);
+    headerSection.innerHTML = `
+    <div id ="artist-header"class="prose">
+      <a class="tooltip" data-tip="${topArtist.artist_name}">
+        <img class="susquatch-img" alt="${topArtist.artist_name}" src="${imgUrl}">
+      </a>
+    </div>`;
+    footerSection.innerHTML=`<p style="color: white"># of Listen: ${topArtist.listen_count}</p>`;
+  } catch (error) {
+    console.error('Fetch error:', error);
+  }
+}
+
+async function getArtistImage(mbid) {
+  if (!mbid) return null;
+
+  try {
+    // 1. Get URL relations from MusicBrainz
+    const mbRes = await fetch(
+      `https://musicbrainz.org/ws/2/artist/${mbid}?inc=url-rels&fmt=json`
+    );
+    if (!mbRes.ok) return null;
+    const mbData = await mbRes.json();
+
+    // 2. Find the Wikidata URL (e.g., https://www.wikidata.org/wiki/Q44190)
+    const wikidataRel = mbData.relations?.find((r) => r.type === "wikidata");
+    const wikidataUrl = wikidataRel?.url?.resource;
+    const wikidataId = wikidataUrl?.split("/").pop();
+    if (!wikidataId) return null;
+
+    // 3. Get the P18 (image) filename from Wikidata
+    const wdRes = await fetch(
+      `https://www.wikidata.org/wiki/Special:EntityData/${wikidataId}.json`
+    );
+    if (!wdRes.ok) return null;
+    const wdData = await wdRes.json();
+
+    const filename =
+      wdData.entities?.[wikidataId]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+    if (!filename) return null;
+
+    // 4. Convert filename to a direct Wikimedia Commons image URL
+    return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=400`;
+  } catch (error) {
+    console.error("Artist image fetch error:", error);
+    return null;
+  }
+}

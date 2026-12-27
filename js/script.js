@@ -296,6 +296,7 @@ async function getNumberOfListens(){
 }
 
 async function getTopArtist(){
+  let imageURL = "";
   try{
     const response = await fetch('https://api.listenbrainz.org/1/stats/user/ba0w/artists?range=this_week');
     if (!response.ok){
@@ -314,52 +315,83 @@ async function getTopArtist(){
     if (!headerSection || !footerSection){
       return;
     }
+    
+    if (mbid) {
+          try {
+            const wdImage = await getWikidataImageFromMbid(mbid);
+            if (wdImage) {
+              imageUrl = wdImage;
+            }
+          } catch (err) {
+            console.error("Wikidata image error:", err);
+          }
+        }
 
-    const imgUrl = await getArtistImage(mbid);
-    headerSection.innerHTML = `
-    <div id ="artist-header"class="prose">
-      <a class="tooltip" data-tip="${topArtist.artist_name}">
-        <img class="susquatch-img" alt="${topArtist.artist_name}" src="${imgUrl}">
-      </a>
-    </div>`;
-    footerSection.innerHTML=`<p style="color: white"># of Listen: ${topArtist.listen_count}</p>`;
-  } catch (error) {
-    console.error('Fetch error:', error);
-  }
+      const wrapper = document.createElement("div");
+      wrapper.id = "artist-header";
+      wrapper.className = "prose";
+
+      const link = document.createElement("a");
+      link.className = "tooltip";
+      link.dataset.tip = topArtist.artist_name ?? "No stats yet";
+
+      const img = document.createElement("img");
+      img.className = "susquatch-img";
+      img.alt = topArtist.artist_name ?? "No stats yet";
+      img.src = imageUrl;
+
+      link.appendChild(img);
+      wrapper.appendChild(link);
+      headerSection.replaceChildren(wrapper);
+
+      footerSection.innerHTML=`<p style="color: white"># of Listen: ${topArtist.listen_count}</p>`;
+    } catch (error) {
+      console.error('Fetch error:', error);
+    }
 }
 
-async function getArtistImage(mbid) {
+async function getWikidataImageFromMbid(mbid) {
   if (!mbid) return null;
 
-  try {
-    // 1. Get URL relations from MusicBrainz
-    const mbRes = await fetch(
-      `https://musicbrainz.org/ws/2/artist/${mbid}?inc=url-rels&fmt=json`
-    );
-    if (!mbRes.ok) return null;
-    const mbData = await mbRes.json();
+  // 1. Get MusicBrainz relations for the artist MBID
+  const mbRes = await fetch(
+    `https://musicbrainz.org/ws/2/artist/${encodeURIComponent(mbid)}?inc=url-rels&fmt=json`
+  );
+  if (!mbRes.ok) return null;
 
-    // 2. Find the Wikidata URL (e.g., https://www.wikidata.org/wiki/Q44190)
-    const wikidataRel = mbData.relations?.find((r) => r.type === "wikidata");
-    const wikidataUrl = wikidataRel?.url?.resource;
-    const wikidataId = wikidataUrl?.split("/").pop();
-    if (!wikidataId) return null;
+  const mbData = await mbRes.json();
+  const relations = mbData?.relations ?? [];
 
-    // 3. Get the P18 (image) filename from Wikidata
-    const wdRes = await fetch(
-      `https://www.wikidata.org/wiki/Special:EntityData/${wikidataId}.json`
-    );
-    if (!wdRes.ok) return null;
-    const wdData = await wdRes.json();
+  // Find the Wikidata relation and extract the Q-ID (e.g. "Q139037843")
+  const wdUrl = relations.find((r) => r.type === "wikidata")?.url?.resource;
+  const qid = wdUrl?.match(/\/(Q\d+)$/)?.[1];
+  if (!qid) return null;
 
-    const filename =
-      wdData.entities?.[wikidataId]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-    if (!filename) return null;
+  // 2. Fetch the entity's claims from Wikidata (origin=* is required for browser CORS)
+  const wdApi = new URL("https://www.wikidata.org/w/api.php");
+  wdApi.search = new URLSearchParams({
+    action: "wbgetentities",
+    ids: qid,
+    props: "claims",
+    format: "json",
+    origin: "*",
+  }).toString();
 
-    // 4. Convert filename to a direct Wikimedia Commons image URL
-    return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=400`;
-  } catch (error) {
-    console.error("Artist image fetch error:", error);
-    return null;
-  }
+  const wdRes = await fetch(wdApi);
+  if (!wdRes.ok) return null;
+
+  const wdData = await wdRes.json();
+  const claims = wdData?.entities?.[qid]?.claims ?? {};
+
+  // Prefer P18 (image), fall back to P154 (logo image) if present
+  const filename =
+    claims.P18?.[0]?.mainsnak?.datavalue?.value ??
+    claims.P154?.[0]?.mainsnak?.datavalue?.value ??
+    null;
+
+  if (!filename) return null;
+
+  // 3. Turn the Commons filename into a direct, resized image URL
+  const normalized = filename.replace(/ /g, "_");
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(normalized)}?width=400`;
 }

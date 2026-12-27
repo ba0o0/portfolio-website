@@ -131,3 +131,12 @@
 .about-imgs .animate-bounce{
     text-align: center;
 }
+
+.scrobble-stats h2 {
+  white-space: nowrap;
+}
+
+.scrobble-stats .listen-count {
+  display: inline;
+  white-space: nowrap;
+}

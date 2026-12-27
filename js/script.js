@@ -50,6 +50,8 @@ function nextPokemon() {
 loadComments();
 loadProject();
 loadExperience();
+getNumberOfListens();
+const intervalId = setInterval(fetchData, 3000);
 
 /*FUNCTIONS*/
 async function loadProject(){
@@ -256,3 +258,21 @@ document.getElementById('prev-btn').addEventListener('click', () => loadComments
 document.getElementById('next-btn').addEventListener('click', () => loadComments(currentPage + 1));
 
 loadComments();
+
+/* Listen Brainz */
+async function getNumberOfListens(){
+  try{
+    const response = await fetch('https://api.listenbrainz.org/1/user/ba0w/listen-count');
+    if (!response.ok){
+      throw new Error(`HTTP error! status:${response.status}`);
+    }
+    const data = await response.json();
+    const section = document.querySelector(".scrobble-stats .listen-count");
+    if (!section) return;
+    section.textContent = `${data.payload.count}`;
+
+  } catch (error) {
+    console.error('Fetch error:', error);
+  }
+}
+getNumberOfListens();

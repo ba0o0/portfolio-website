@@ -349,18 +349,22 @@ async function getTopArtist(){
       console.error('Fetch error:', error);
     }
 }
-
-async function getWikidataImageFromMbid(mbid) {
-  if (!mbid) return null;
+async function getArtistRelations(mbid){
+  if (!mbid) return [];
 
   // 1. Get MusicBrainz relations for the artist MBID
   const mbRes = await fetch(
     `https://musicbrainz.org/ws/2/artist/${encodeURIComponent(mbid)}?inc=url-rels&fmt=json`
   );
-  if (!mbRes.ok) return null;
+  if (!mbRes.ok) return [];
 
   const mbData = await mbRes.json();
-  const relations = mbData?.relations ?? [];
+  return mbData?.relations ?? []; 
+}
+async function getWikidataImageFromMbid(mbid) {
+  if (!mbid) return null;
+
+  const relations = await getArtistRelations(mbid);
 
   // Find the Wikidata relation and extract the Q-ID (e.g. "Q139037843")
   const wdUrl = relations.find((r) => r.type === "wikidata")?.url?.resource;
